@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS</title>
+<style>
+body{background:black;color:white;text-align:center;font-family:sans-serif}
+button{padding:15px 30px;font-size:18px;background:#00e5ff;border:none;border-radius:50px}
+</style>
+</head>
+<body>
+<h1>JARVIS</h1>
+<p id="out">Bolo bhai, main sun raha hu</p>
+<button onclick="bolo()">BOLO</button>
+
+<script>
+var CHABI = "TERI-CHABI-LINK-YAHAN-DAALO";
+
+function bolo(){
+  var rec = new webkitSpeechRecognition();
+  rec.lang = "hi-IN";
+  rec.onresult = function(e){
+    var text = e.results[0][0].transcript;
+    document.getElementById("out").innerText = "Tune bola: " + text;
+    kaamKar(text.toLowerCase());
+  };
+  rec.start();
+}
+
+function kaamKar(t){
+  // Drive me save karo - dimaag qaid
+  fetch(CHABI + "?action=write&key=MEMORY&value=" + encodeURIComponent(t));
+
+  if(t.includes("google")){
+    var q = t.replace("google","").replace("pe","").replace("search","").replace("karo","");
+    window.open("https://www.google.com/search?q=" + encodeURIComponent(q));
+  }
+  else if(t.includes("youtube")){
+    var q2 = t.replace("youtube","").replace("pe","").replace("search","").replace("karo","");
+    window.open("https://www.youtube.com/results?search_query=" + encodeURIComponent(q2));
+  }
+  else if(t.includes("whatsapp")){
+    window.open("https://wa.me/");
+  }
+  else if(t.includes("chrome")){
+    window.open("https://www.google.com");
+  }
+  else{
+    document.getElementById("out").innerText = "Save ho gaya Drive me. Bol kya kholu, Google, YouTube, WhatsApp?";
+  }
+}
+</script>
+</body>
+</html>
